@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WORLD OF SWEETS — Кондитерская</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff9f5;
+            color: #3a2a1a;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #fce4ec, #fff3e0);
+            padding: 20px 0;
+            border-bottom: 3px solid #f8bbd0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #6d3a2a;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #d4818c;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a3228;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #d4818c;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+                url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"%3E%3Crect width="800" height="400" fill="%23f3d7d0"/%3E%3Ccircle cx="200" cy="180" r="70" fill="%23fff0e6" opacity="0.6"/%3E%3Ccircle cx="500" cy="130" r="90" fill="%23ffe6d5" opacity="0.5"/%3E%3Ccircle cx="650" cy="260" r="60" fill="%23fce4d6" opacity="0.6"/%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 80px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 560px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4818c;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: background 0.25s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(212, 129, 140, 0.4);
+        }
+
+        .btn:hover {
+            background: #c06a76;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION */
+        section {
+            padding: 72px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 48px;
+            color: #4a3228;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #d4818c;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* CATALOG */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px 20px 28px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid #f5e3dc;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 64px;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #4a3228;
+        }
+
+        .card p {
+            color: #6b4c3b;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .card .price {
+            font-weight: 700;
+            font-size: 20px;
+            color: #d4818c;
+        }
+
+        /* ABOUT */
+        .about-wrap {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1 1 300px;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            color: #4a3a2e;
+            margin-bottom: 16px;
+        }
+
+        .about-text .highlight {
+            font-weight: 600;
+            color: #d4818c;
+        }
+
+        .about-image {
+            flex: 1 1 280px;
+            background: #fce4dc;
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 120px;
+            line-height: 1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f5e3dc;
+        }
+
+        .contact-item .emoji {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .contact-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 6px;
+            color: #4a3228;
+        }
+
+        .contact-item p {
+            color: #6b4c3b;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #3a2a1a;
+            color: #f5e3dc;
+            text-align: center;
+            padding: 28px 0;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #d4818c;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .about-wrap {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">🍬 WORLD OF <span>SWEETS</span></div>
+            <nav>
+                <a href="#catalog">Каталог</a>
+                <a href="#about">О нас</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Сладкий мир вкуса</h1>
+            <p>Ручная работа, натуральные ингредиенты и&nbsp;любовь к&nbsp;десертам. Порадуйте себя и&nbsp;близких!</p>
+            <a href="#catalog" class="btn">Смотреть сладости</a>
+        </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalog">
+        <div class="container">
+            <h2 class="section-title">Наши сладости</h2>
+            <div class="catalog-grid">
+
+                <div class="card">
+                    <div class="card-icon">🍫</div>
+                    <h3>Премиум-шоколад</h3>
+                    <p>Бельгийский шоколад ручной работы с&nbsp;начинками.</p>
+                    <div class="price">790 ₸</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🧁</div>
+                    <h3>Капкейки</h3>
+                    <p>Нежные бисквиты с&nbsp;кремом и&nbsp;декором.</p>
+                    <div class="price">350 ₸</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🍪</div>
+                    <h3>Печенье</h3>
+                    <p>Хрустящее снаружи, мягкое внутри — с&nbsp;кусочками шоколада.</p>
+                    <div class="price">280 ₸</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🍰</div>
+                    <h3>Чизкейк</h3>
+                    <p>Классический нью-йоркский с&nbsp;ягодным соусом.</p>
+                    <div class="price">520 ₸</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🍬</div>
+                    <h3>Мармелад</h3>
+                    <p>Натуральный, без красителей — фруктовый микс.</p>
+                    <div class="price">190 ₸</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🥐</div>
+                    <h3>Круассаны</h3>
+                    <p>Слоёные, с&nbsp;миндальной пастой и&nbsp;шоколадом.</p>
+                    <div class="price">310 ₸</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="background: #fdf3ee;">
+        <div class="container">
+            <h2 class="section-title">О кондитерской</h2>
+            <div class="about-wrap">
+                <div class="about-text">
+                    <p><span class="highlight">WORLD OF SWEETS</span> — это место, где десерты становятся искусством. Мы используем только натуральные продукты, свежие ягоды и премиальный шоколад.</p>
+                    <p>Каждое пирожное, каждая конфета создаются вручную с&nbsp;теплотой и&nbsp;вниманием к&nbsp;деталям. Наша цель — дарить вам моменты настоящего сладкого счастья.</p>
+                    <p>💖 <strong>Готовим с душой</strong> — печём, украшаем и&nbsp;упаковываем с&nbsp;любовью.</p>
+                </div>
+                <div class="about-image">
+                    🧑‍🍳✨
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-grid">
+
+                <div class="contact-item">
+                    <span class="emoji">📍</span>
+                    <h4>Адрес</h4>
+                    <p>Алматы, ул. Сладкая, 15</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="emoji">🕐</span>
+                    <h4>Часы работы</h4>
+                    <p>Ежедневно 09:00 – 21:00</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="emoji">📞</span>
+                    <h4>Телефон</h4>
+                    <p>+7 705 741 3614</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="emoji">📧</span>
+                    <h4>Почта</h4>
+                    <p>hello@worldofsweets.ru</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2025 <span>WORLD OF SWEETS</span> — Кондитерская с душой 🍭</p>
+        </div>
+    </footer>
+
+</body>
+</html>
